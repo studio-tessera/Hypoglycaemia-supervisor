@@ -42,8 +42,10 @@ export default function HelpPage() {
   const [reportOpen, setReportOpen] = useState(false);
 
   useEffect(() => {
-    if (profile?.full_name && !name) setName(profile.full_name);
-    if (user?.email && !email) setEmail(user.email);
+    queueMicrotask(() => {
+      if (profile?.full_name && !name) setName(profile.full_name);
+      if (user?.email && !email) setEmail(user.email);
+    });
   }, [profile, user, name, email]);
 
   const loadFaqs = useCallback(async () => {
@@ -67,7 +69,13 @@ export default function HelpPage() {
   }, [supabaseConfigured]);
 
   useEffect(() => {
-    void loadFaqs();
+    let active = true;
+    queueMicrotask(() => {
+      if (active) void loadFaqs();
+    });
+    return () => {
+      active = false;
+    };
   }, [loadFaqs]);
 
   const filteredFaqs = useMemo(() => {

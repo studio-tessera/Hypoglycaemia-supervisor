@@ -25,7 +25,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme");
     if (current === "dark" || current === "light") {
-      setThemeState(current);
+      queueMicrotask(() => setThemeState(current));
     }
   }, []);
 

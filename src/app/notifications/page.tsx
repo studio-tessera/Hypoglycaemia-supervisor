@@ -124,9 +124,18 @@ export default function NotificationsPage() {
   }, [supabaseConfigured, user]);
 
   useEffect(() => {
-    if (!authLoading) {
+    if (authLoading) return;
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
       void loadAll();
-    }
+      if (typeof window !== "undefined" && window.location.hash === "#preferences") {
+        setTab("preferences");
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [authLoading, loadAll]);
 
   // Real-time subscription for live notification inbox updates
@@ -159,12 +168,6 @@ export default function NotificationsPage() {
       void supabase.removeChannel(channel);
     };
   }, [supabaseConfigured, user, refreshUnreadCount]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#preferences") {
-      setTab("preferences");
-    }
-  }, []);
 
   const filtered = useMemo(() => {
     return notifications.filter((n) => {

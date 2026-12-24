@@ -114,9 +114,14 @@ export default function DashboardPage() {
   }, [supabaseConfigured, user]);
 
   useEffect(() => {
-    if (!authLoading) {
-      void loadDashboard();
-    }
+    if (authLoading) return;
+    let active = true;
+    queueMicrotask(() => {
+      if (active) void loadDashboard();
+    });
+    return () => {
+      active = false;
+    };
   }, [authLoading, loadDashboard]);
 
   async function handleCreateReminder(e: FormEvent) {

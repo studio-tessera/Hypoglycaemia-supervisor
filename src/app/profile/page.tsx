@@ -55,7 +55,8 @@ export default function ProfilePage() {
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (profile) {
+    if (!profile) return;
+    queueMicrotask(() => {
       setFullName(profile.full_name || "");
       setDisplayName(profile.display_name || "");
       setPhone(profile.phone || "");
@@ -66,7 +67,7 @@ export default function ProfilePage() {
       setVisibility(profile.profile_visibility || "private");
       setAnalyticsConsent(Boolean(profile.analytics_consent));
       setMarketingConsent(Boolean(profile.marketing_consent));
-    }
+    });
   }, [profile]);
 
   async function handleSave(e: FormEvent) {

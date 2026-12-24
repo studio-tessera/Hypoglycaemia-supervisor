@@ -1,7 +1,7 @@
 // MANAK INSPIRE — Web Push Service Worker
 // Handles incoming encrypted push payloads and click routing.
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 

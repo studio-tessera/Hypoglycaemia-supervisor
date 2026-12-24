@@ -77,13 +77,12 @@ export function AuthProvider({
 
   useEffect(() => {
     if (!supabaseConfigured) {
-      setLoading(false);
       return;
     }
 
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setLoading(false);
+      queueMicrotask(() => setLoading(false));
       return;
     }
 

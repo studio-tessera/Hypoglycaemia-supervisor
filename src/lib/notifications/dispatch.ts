@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
   NotificationCategory,
@@ -34,7 +34,7 @@ let vapidInitialized = false;
 function ensureVapidConfigured(): boolean {
   if (!isWebPushConfigured()) return false;
   if (!vapidInitialized) {
-    webpush.setVapidDetails(
+    setVapidDetails(
       process.env.VAPID_SUBJECT || "mailto:support@manakinspire.org",
       process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
       process.env.VAPID_PRIVATE_KEY!
@@ -292,7 +292,7 @@ export async function dispatchNotificationToUser(
 
         for (const sub of subs) {
           try {
-            await webpush.sendNotification(
+            await sendNotification(
               {
                 endpoint: sub.endpoint,
                 keys: { p256dh: sub.p256dh, auth: sub.auth },

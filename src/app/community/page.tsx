@@ -101,14 +101,18 @@ export default function CommunityPage() {
   }, [supabaseConfigured]);
 
   useEffect(() => {
-    void loadCommunity();
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      void loadCommunity();
+      if (typeof window !== "undefined" && window.location.hash === "#submit") {
+        setTab("submit");
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [loadCommunity]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#submit") {
-      setTab("submit");
-    }
-  }, []);
 
   async function handleSubmission(e: FormEvent) {
     e.preventDefault();

@@ -100,7 +100,13 @@ function DiscoverInner() {
   }, [supabaseConfigured, user]);
 
   useEffect(() => {
-    void loadDirectory();
+    let active = true;
+    queueMicrotask(() => {
+      if (active) void loadDirectory();
+    });
+    return () => {
+      active = false;
+    };
   }, [loadDirectory]);
 
   const filteredItems = useMemo(() => {
