@@ -1,288 +1,467 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
-  ArrowRight,
-  BellRing,
-  BookmarkCheck,
-  CalendarCheck,
-  CheckCircle2,
-  Compass,
-  HelpCircle,
-  Lock,
-  MessageSquare,
-  ShieldCheck,
-  Users,
+  Activity,
+  AlertCircle,
+  ArrowDown,
+  HeartPulse,
+  PhoneCall,
+  Sparkles,
+  Zap,
 } from "lucide-react";
+import { HeroSystemDiagram } from "@/components/HypoDiagrams";
 import {
-  HomeAnnouncements,
-  HomeFeaturedGuides,
-} from "@/components/HomeLiveContent";
-import { assetPath } from "@/lib/config";
+  ComponentsExplorer,
+  HowItWorksFlow,
+  InteractiveDemo,
+} from "@/components/HypoInteractive";
 
 export default function HomePage() {
   return (
-    <div className="fade-in">
-      {/* Hero */}
-      <section className="hero">
-        <div className="container hero-grid">
+    <div>
+      {/* 1. Hero */}
+      <section id="top" className="hs-hero">
+        <div className="hs-container hs-hero-grid">
           <div>
-            <span className="eyebrow">MANAK INSPIRE Digital Platform</span>
-            <h1 className="hero-title">
-              Everyday services, calm reminders, and timely alerts in one place.
-            </h1>
-            <p className="hero-copy">
-              Simplify routine planning with a trustworthy information directory,
-              personal reminders, community updates, and permission-based
-              notifications delivered only on the channels you choose.
+            <p className="hs-tagline">Predict. Alert. Protect.</p>
+            <h1 className="hs-hero-title">HypoShield</h1>
+            <p className="hs-hero-subtitle">
+              Smart Hypoglycaemia Prediction and Injury Protection System
             </p>
-            <div className="hero-actions">
-              <Link href="/auth/register" className="btn btn-primary btn-lg">
-                Create free account
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <Link href="/discover" className="btn btn-secondary btn-lg">
-                Explore Discover
-              </Link>
+            <p className="hs-hero-oneline">
+              A wearable concept that pairs CGM glucose readings with balance
+              sensing, caregiver SMS alerts, and a hip-protecting airbag belt to
+              help reduce injury risk from sudden low blood sugar.
+            </p>
+            <div className="hs-hero-actions">
+              <a href="#demo" className="hs-btn hs-btn-primary">
+                Try the demo
+                <ArrowDown size={16} aria-hidden="true" />
+              </a>
+              <a href="#how-it-works" className="hs-btn hs-btn-secondary">
+                How it works
+              </a>
             </div>
-            <div className="hero-meta">
-              <span className="hero-meta-item">
-                <ShieldCheck size={16} aria-hidden="true" />
-                Consent-first alerts
-              </span>
-              <span className="hero-meta-item">
-                <Lock size={16} aria-hidden="true" />
-                Row-level data privacy
-              </span>
-              <span className="hero-meta-item">
-                <CheckCircle2 size={16} aria-hidden="true" />
-                Accessible light &amp; dark UI
-              </span>
-            </div>
+            <p className="hs-hero-note">
+              <strong>Concept prototype</strong> for MANAK-INSPIRE 2026–27 — not
+              a tested or approved medical device. The wristband receives
+              readings from a body-worn CGM sensor and does not measure glucose
+              through the skin.
+            </p>
           </div>
 
-          <div className="hero-media">
-            <Image
-              src={assetPath("/images/hero-inspire.jpg")}
-              alt="Calm minimalist desk with a deep teal journal, pen, and ceramic cup in morning light"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 48vw"
-            />
+          <div className="hs-hero-diagram">
+            <HeroSystemDiagram />
+            <p className="hs-diagram-caption">
+              Concept layout: waist airbag protects the hips. Head &amp; shoulder
+              airbags are dashed to show a proposed future extension.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Featured Services & Quick Access */}
-      <section className="section section-subtle">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Core Services</span>
-              <h2>Built for dependable everyday workflows</h2>
+      {/* 2. Problem */}
+      <section id="problem" className="hs-section-alt">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">The Problem</span>
+            <h2 className="hs-h2">
+              Why sudden low blood sugar can quickly become dangerous
+            </h2>
+            <p className="hs-lead">
+              <strong>Hypoglycaemia</strong> happens when blood glucose drops too
+              low—especially common for people using insulin or certain diabetes
+              medicines. Without timely notice, dizziness or fainting can lead to
+              a sudden fall.
+            </p>
+          </div>
+
+          <div className="hs-threshold-row">
+            <div className="hs-threshold normal">
+              <div className="hs-threshold-label">Normal target zone</div>
+              <div className="hs-threshold-val">70 mg/dL or above</div>
+              <p>Typical everyday range during calm monitoring.</p>
+            </div>
+            <div className="hs-threshold warning">
+              <div className="hs-threshold-label">Low / Early alert</div>
+              <div className="hs-threshold-val">Below 70 mg/dL</div>
+              <p>Time to follow the personal medical plan and act early.</p>
+            </div>
+            <div className="hs-threshold emergency">
+              <div className="hs-threshold-label">Severe / Emergency</div>
+              <div className="hs-threshold-val">Below 54 mg/dL</div>
+              <p>High risk of confusion, fainting, or sudden falls.</p>
+            </div>
+          </div>
+
+          <div className="hs-grid-2">
+            <div className="hs-card">
+              <div className="hs-icon-circle hs-icon-amber">
+                <AlertCircle size={20} aria-hidden="true" />
+              </div>
+              <h3>Common warning signs</h3>
+              <ul className="hs-sign-list">
+                <li>
+                  <Zap size={16} color="#b45309" aria-hidden="true" />
+                  Shakiness or trembling
+                </li>
+                <li>
+                  <Activity size={16} color="#b45309" aria-hidden="true" />
+                  Cold sweat or pale skin
+                </li>
+                <li>
+                  <HeartPulse size={16} color="#b45309" aria-hidden="true" />
+                  Fast or pounding heartbeat
+                </li>
+                <li>
+                  <AlertCircle size={16} color="#b45309" aria-hidden="true" />
+                  Dizziness, weakness, or confusion
+                </li>
+              </ul>
+            </div>
+
+            <div className="hs-card">
+              <div className="hs-icon-circle hs-icon-red">
+                <Activity size={20} aria-hidden="true" />
+              </div>
+              <h3>Why a fall is dangerous</h3>
               <p>
-                Direct access to every service you need to stay informed,
-                organized, and in control of your schedule.
-              </p>
-            </div>
-            <Link href="/dashboard" className="btn btn-secondary btn-sm">
-              Open Dashboard
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="service-list">
-            <Link href="/dashboard" className="card card-interactive">
-              <div className="icon-box">
-                <CalendarCheck size={20} aria-hidden="true" />
-              </div>
-              <h3 className="card-title">Personal Reminders</h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14 }}>
-                Track document renewals, utility bills, health appointments, and
-                recurring checklists with priority levels and channel choices.
-              </p>
-            </Link>
-
-            <Link href="/notifications" className="card card-interactive">
-              <div className="icon-box">
-                <BellRing size={20} aria-hidden="true" />
-              </div>
-              <h3 className="card-title">Notification Centre</h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14 }}>
-                Real-time in-app alerts, optional browser Web Push, and email
-                updates backed by quiet hours and delivery logs.
-              </p>
-            </Link>
-
-            <Link href="/discover" className="card card-interactive">
-              <div className="icon-box">
-                <Compass size={20} aria-hidden="true" />
-              </div>
-              <h3 className="card-title">Discover Directory</h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14 }}>
-                Search curated guides across civic services, digital safety,
-                finance deadlines, and household essentials—save what matters.
-              </p>
-            </Link>
-
-            <Link href="/community" className="card card-interactive">
-              <div className="icon-box">
-                <Users size={20} aria-hidden="true" />
-              </div>
-              <h3 className="card-title">Community Hub</h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14 }}>
-                Read official notices, contribute useful local resources, and
-                report outdated entries through moderated review queues.
-              </p>
-            </Link>
-
-            <Link href="/profile" className="card card-interactive">
-              <div className="icon-box">
-                <BookmarkCheck size={20} aria-hidden="true" />
-              </div>
-              <h3 className="card-title">Privacy &amp; Preferences</h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14 }}>
-                Manage personal information, theme, visibility, consent toggles,
-                password recovery, and one-click JSON data export.
-              </p>
-            </Link>
-
-            <Link href="/help" className="card card-interactive">
-              <div className="icon-box">
-                <HelpCircle size={20} aria-hidden="true" />
-              </div>
-              <h3 className="card-title">Help &amp; Support</h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14 }}>
-                Browse clear answers in our FAQ, report technical issues, send
-                feedback, or contact the support team directly.
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Important Announcements (hydrates live from Supabase when configured) */}
-      <HomeAnnouncements />
-
-      {/* How It Works */}
-      <section className="section section-subtle">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">How It Works</span>
-              <h2>Three straightforward steps to stay ahead</h2>
-            </div>
-          </div>
-          <div className="step-row">
-            <div>
-              <span className="step-num">01</span>
-              <h3 style={{ fontSize: 18, fontWeight: 700 }}>
-                Create your personal space
-              </h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14.5 }}>
-                Register securely and set your timezone, theme, and privacy
-                defaults. Every user record is isolated with PostgreSQL Row Level
-                Security.
-              </p>
-            </div>
-            <div>
-              <span className="step-num">02</span>
-              <h3 style={{ fontSize: 18, fontWeight: 700 }}>
-                Choose your alert channels
-              </h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14.5 }}>
-                Turn on in-app, browser push, or email alerts only for the
-                categories you care about—with optional quiet hours so rest is
-                respected.
-              </p>
-            </div>
-            <div>
-              <span className="step-num">03</span>
-              <h3 style={{ fontSize: 18, fontWeight: 700 }}>
-                Save, remind &amp; act on time
-              </h3>
-              <p className="secondary mt-sm" style={{ fontSize: 14.5 }}>
-                Bookmark practical services from Discover, schedule upcoming
-                reminders, and keep your household or personal routines calm and
-                predictable.
+                A severe drop can cause sudden loss of balance or consciousness
+                before someone can sit down or ask for help. Falling hard on a
+                floor, staircase, or street can cause <strong>hip fractures</strong>,
+                head injuries, and dangerous delays in getting care—especially
+                for older adults or people who are alone.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Community & Featured Guides Split */}
-      <section className="section">
-        <div className="container split-feature">
-          <div className="feature-photo">
-            <Image
-              src={assetPath("/images/community-hub.jpg")}
-              alt="Sunlit modern community reading room with natural oak tables and calm teal seating"
-              width={960}
-              height={720}
-            />
+      {/* 3. How it works */}
+      <section id="how-it-works" className="hs-section">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">How It Works</span>
+            <h2 className="hs-h2">Five connected steps from sensing to safety</h2>
+            <p className="hs-lead">
+              Click any step below to see what happens and which part of the
+              HypoShield concept handles it.
+            </p>
+          </div>
+          <HowItWorksFlow />
+        </div>
+      </section>
+
+      {/* 4. Components */}
+      <section id="components" className="hs-section-alt">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">Components</span>
+            <h2 className="hs-h2">Inside the HypoShield concept</h2>
+            <p className="hs-lead">
+              Select each component to inspect its role and design note.
+            </p>
+          </div>
+          <ComponentsExplorer />
+        </div>
+      </section>
+
+      {/* 5. Demo (The Highlight) */}
+      <section id="demo" className="hs-section">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">Interactive Demo</span>
+            <h2 className="hs-h2">Try the alert and protection simulator</h2>
+            <p className="hs-lead">
+              Move the sliders or tap a preset scenario to watch the wristband
+              vibrate, preview a sample caregiver SMS with a dummy location, and
+              see the waist airbag inflate when a fall is imminent.
+            </p>
+          </div>
+          <InteractiveDemo />
+        </div>
+      </section>
+
+      {/* 6. Innovation */}
+      <section id="innovation" className="hs-section-alt">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">Innovation</span>
+            <h2 className="hs-h2">How HypoShield differs from a standard CGM</h2>
+            <p className="hs-lead">
+              Some modern CGMs already send low-glucose alerts to caregivers on a
+              phone. The main new idea in HypoShield is adding{" "}
+              <strong>balance sensing and automatic physical fall protection</strong>.
+            </p>
           </div>
 
-          <div className="stack-md">
-            <div>
-              <span className="eyebrow">Benefits &amp; Community</span>
-              <h2 style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 800 }}>
-                Designed for clarity, trust, and accessibility
-              </h2>
-              <p className="secondary mt-sm">
-                Instead of juggling scattered notes, noisy social feeds, and missed
-                renewal letters, MANAK INSPIRE keeps verified information and
-                actionable reminders under one calm roof.
-              </p>
-            </div>
-
-            <HomeFeaturedGuides />
-
-            <div className="row-gap">
-              <Link href="/discover" className="btn btn-primary">
-                Browse full directory
-              </Link>
-              <Link href="/community" className="btn btn-secondary">
-                Share a resource
-              </Link>
-            </div>
+          <div className="hs-table-wrap">
+            <table className="hs-compare-table">
+              <thead>
+                <tr>
+                  <th style={{ width: "26%" }}>Feature</th>
+                  <th style={{ width: "37%" }}>Standard CGM System</th>
+                  <th className="col-hs" style={{ width: "37%" }}>
+                    HypoShield (Concept)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Glucose readings</strong>
+                  </td>
+                  <td>Measured continuously by a body-worn sensor.</td>
+                  <td className="col-hs">
+                    Receives readings wirelessly from a body-worn CGM sensor.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Caregiver alerts</strong>
+                  </td>
+                  <td>
+                    Some CGM apps already share readings and send low-glucose
+                    alerts over the internet.
+                  </td>
+                  <td className="col-hs">
+                    Pairs alerts with a dedicated GSM &amp; GPS SMS link so
+                    alerts do not rely only on a phone app.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Supporting body cues</strong>
+                  </td>
+                  <td>Usually focused on glucose trend alone.</td>
+                  <td className="col-hs">
+                    Checks heart rate and sweat level alongside glucose trend.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Balance sensing</strong>
+                  </td>
+                  <td>Not included.</td>
+                  <td className="col-hs">
+                    <strong>Smart insole</strong> monitors gait stability and
+                    sudden loss of balance.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Fall injury protection</strong>
+                  </td>
+                  <td>Alerts only—no physical cushioning.</td>
+                  <td className="col-hs">
+                    <strong>Waist airbag belt</strong> designed to cushion the
+                    hips when a fall is imminent.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* Contact & Support CTA */}
-      <section className="section-tight">
-        <div className="container">
-          <div
-            className="card"
-            style={{
-              padding: "32px 28px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 24,
-              flexWrap: "wrap",
-            }}
-          >
-            <div>
-              <span className="eyebrow" style={{ marginBottom: 6 }}>
-                Support &amp; Feedback
+      {/* 7. First Aid */}
+      <section id="first-aid" className="hs-section">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">First Aid</span>
+            <h2 className="hs-h2">What to do if someone has low blood sugar</h2>
+            <p className="hs-lead">
+              Always follow the person&apos;s own medical plan first. Here is
+              general guidance for families and bystanders.
+            </p>
+          </div>
+
+          <div className="hs-grid-2">
+            <article className="hs-aid-card awake">
+              <span className="hs-aid-badge awake">
+                Awake and can swallow
               </span>
-              <h2 style={{ fontSize: 22, fontWeight: 700 }}>
-                Need help setting up alerts or reporting an issue?
-              </h2>
-              <p className="secondary mt-sm" style={{ fontSize: 14.5 }}>
-                Visit our Help Centre for FAQs, direct support requests, or reach
-                us at <span className="mono">support@manakinspire.org</span>.
-              </p>
+              <h3 style={{ fontSize: 21, fontWeight: 800 }}>
+                Follow their medical plan
+              </h3>
+              <ol className="hs-aid-steps">
+                <li>
+                  For adults, treatment is usually{" "}
+                  <strong>15 g of fast-acting sugar</strong> (for example,
+                  glucose tablets, half a glass of fruit juice, or regular
+                  non-diet soft drink). Children may need a smaller dose set by
+                  their doctor.
+                </li>
+                <li>
+                  Sit or lie safely and wait <strong>15 minutes</strong>.
+                </li>
+                <li>
+                  <strong>Recheck blood glucose</strong> after 15 minutes. If it
+                  is still low, <strong>repeat the fast-acting sugar</strong>.
+                </li>
+                <li>
+                  Once readings recover, follow their plan regarding a snack or
+                  meal.
+                </li>
+              </ol>
+            </article>
+
+            <article className="hs-aid-card emergency">
+              <span className="hs-aid-badge emergency">
+                Unconscious or cannot swallow
+              </span>
+              <h3 style={{ fontSize: 21, fontWeight: 800, color: "var(--red)" }}>
+                Call 112 immediately
+              </h3>
+              <ol className="hs-aid-steps">
+                <li>
+                  <strong>Give nothing by mouth</strong> (no food, drink, or
+                  sugar paste) because of the risk of choking.
+                </li>
+                <li>
+                  <strong style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--red)" }}>
+                    <PhoneCall size={15} aria-hidden="true" />
+                    Call 112
+                  </strong>{" "}
+                  (emergency services) right away and share the exact location.
+                </li>
+                <li>
+                  <strong>Use glucagon</strong> if it is available and someone
+                  present knows how to give it safely.
+                </li>
+                <li>
+                  Gently keep the person in a safe side position and stay with
+                  them until emergency help arrives.
+                </li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Limitations & Future Scope */}
+      <section id="limitations" className="hs-section-alt">
+        <div className="hs-container">
+          <div className="hs-section-head">
+            <span className="hs-kicker">Honest Engineering</span>
+            <h2 className="hs-h2">Limitations and future scope</h2>
+            <p className="hs-lead">
+              Every early-stage prototype has real-world limits that must be
+              solved before clinical or everyday use.
+            </p>
+          </div>
+
+          <div className="hs-grid-2">
+            <div className="hs-card">
+              <h3>Current limitations</h3>
+              <ul className="hs-clean-list">
+                <li>
+                  <strong>Concept stage only:</strong> Not clinically tested,
+                  certified, or approved as a medical device.
+                </li>
+                <li>
+                  <strong>CGM reading delay:</strong> Body-worn CGMs measure
+                  interstitial fluid, which can lag slightly behind finger-prick
+                  blood readings.
+                </li>
+                <li>
+                  <strong>False-alarm risk:</strong> Running, stairs, or bumped
+                  insoles could mimic imbalance without careful tuning.
+                </li>
+                <li>
+                  <strong>Airbag weight &amp; refill:</strong> Waist airbag
+                  hardware adds bulk and requires a replaceable inflation
+                  cartridge after deployment.
+                </li>
+                <li>
+                  <strong>Signal &amp; battery limits:</strong> GSM and GPS
+                  depend on network coverage, indoor reception, and regular
+                  charging.
+                </li>
+              </ul>
             </div>
-            <div className="row-gap">
-              <Link href="/help" className="btn btn-secondary">
-                <MessageSquare size={16} aria-hidden="true" />
-                Visit Help Centre
-              </Link>
-              <Link href="/help#contact" className="btn btn-primary">
-                Contact support
-              </Link>
+
+            <div className="hs-card">
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  color: "var(--teal)",
+                }}
+              >
+                <Sparkles size={18} aria-hidden="true" />
+                <h3 style={{ color: "var(--navy)" }}>Future scope</h3>
+              </div>
+              <ul className="hs-clean-list">
+                <li>
+                  <strong>Proposed head &amp; shoulder airbags:</strong> Extend
+                  protection beyond the hips if safe, compact wearability can be
+                  engineered.
+                </li>
+                <li>
+                  <strong>Validated detection models:</strong> Test algorithms
+                  with doctors using ethically approved patient data to reduce
+                  false triggers.
+                </li>
+                <li>
+                  <strong>Lighter, water-resistant hardware:</strong> Miniaturise
+                  the belt and insole electronics for comfortable daily wear.
+                </li>
+                <li>
+                  <strong>Multilingual voice cues:</strong> Calm spoken
+                  instructions in regional languages to guide bystanders.
+                </li>
+                <li>
+                  <strong>Standard CGM integration:</strong> Explore safe,
+                  permission-based data links with existing diabetes platforms.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. About */}
+      <section id="about" className="hs-section">
+        <div className="hs-container">
+          <div className="hs-about-card">
+            <div>
+              <span className="hs-kicker">About This Project</span>
+              <h2 className="hs-h2">HypoShield</h2>
+              <p className="hs-lead">
+                Created to help judges, teachers, and families quickly understand
+                how glucose monitoring, balance sensing, caregiver alerts, and
+                protective design can work together as one calm everyday safety
+                concept.
+              </p>
+              <div style={{ marginTop: 22 }}>
+                <Link href="#demo" className="hs-btn hs-btn-primary">
+                  Open interactive demo
+                </Link>
+              </div>
+            </div>
+
+            <div className="hs-about-meta">
+              <div>
+                <div className="hs-meta-label">Created by</div>
+                <div className="hs-meta-value">Tamanna Prakash</div>
+              </div>
+              <div>
+                <div className="hs-meta-label">Programme</div>
+                <div className="hs-meta-value">MANAK-INSPIRE 2026–27</div>
+              </div>
+              <div>
+                <div className="hs-meta-label">Project Title</div>
+                <div className="hs-meta-value">
+                  Smart Hypoglycaemia Prediction and Injury Protection System
+                </div>
+              </div>
+              <div>
+                <div className="hs-meta-label">Status</div>
+                <div className="hs-meta-value" style={{ color: "var(--teal)" }}>
+                  Concept Prototype (Educational)
+                </div>
+              </div>
             </div>
           </div>
         </div>
