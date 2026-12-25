@@ -82,7 +82,7 @@ export default function RegisterPage() {
     <div className="auth-shell fade-in">
       <div className="auth-card">
         <span className="eyebrow">Get started</span>
-        <h1>Create your MANAK INSPIRE account</h1>
+        <h1>Create your HypoShield account</h1>
         <p className="auth-sub">
           Save helpful services, track reminders, and customize alert preferences
           with full privacy control.

@@ -67,7 +67,7 @@ function LoginFormInner() {
     <div className="auth-shell fade-in">
       <div className="auth-card">
         <span className="eyebrow">Welcome back</span>
-        <h1>Sign in to MANAK INSPIRE</h1>
+        <h1>Sign in to HypoShield</h1>
         <p className="auth-sub">
           Access your dashboard, reminders, saved guides, and notification controls.
         </p>
@@ -128,7 +128,7 @@ function LoginFormInner() {
         </form>
 
         <p className="secondary mt-lg" style={{ fontSize: 13.5, textAlign: "center" }}>
-          New to MANAK INSPIRE?{" "}
+          New to HypoShield?{" "}
           <Link href="/auth/register" style={{ color: "var(--accent)", fontWeight: 600 }}>
             Create an account
           </Link>

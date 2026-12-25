@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   applicationName: "HypoShield",
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('manak-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -24,8 +35,9 @@ export default function RootLayout({
   const configured = isSupabaseConfigured();
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

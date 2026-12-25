@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, Shield, X } from "lucide-react";
+import { Bell, Menu, Moon, Shield, Sun, X } from "lucide-react";
+import { useAuth } from "@/components/AuthProvider";
+import { useTheme } from "@/components/ThemeProvider";
+import { getInitials } from "@/lib/format";
 
 const NAV_ITEMS = [
   { href: "/#problem", label: "Problem" },
@@ -14,7 +17,14 @@ const NAV_ITEMS = [
 ];
 
 export function SiteHeader() {
+  const { user, profile, adminRole, unreadCount } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+
+  const initials = getInitials(
+    profile?.full_name || profile?.display_name,
+    user?.email
+  );
 
   return (
     <header className="hs-header">
@@ -35,9 +45,83 @@ export function SiteHeader() {
         </nav>
 
         <div className="hs-header-cta">
-          <Link href="/#demo" className="hs-btn hs-btn-primary hs-btn-sm">
-            Try the demo
-          </Link>
+          <button
+            type="button"
+            className="hs-icon-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? (
+              <Moon size={17} aria-hidden="true" />
+            ) : (
+              <Sun size={17} aria-hidden="true" />
+            )}
+          </button>
+
+          {user ? (
+            <>
+              <Link
+                href="/notifications"
+                className="hs-icon-btn"
+                aria-label={`Notifications (${unreadCount} unread)`}
+                title="Notifications"
+              >
+                <Bell size={17} aria-hidden="true" />
+                {unreadCount > 0 && (
+                  <span className="hs-badge-count" aria-hidden="true">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+              </Link>
+              <Link
+                href="/dashboard"
+                className="hs-btn hs-btn-secondary hs-btn-sm hs-desktop-only"
+              >
+                Dashboard
+              </Link>
+              {adminRole && (
+                <Link
+                  href="/admin"
+                  className="hs-btn hs-btn-secondary hs-btn-sm hs-desktop-only"
+                >
+                  Admin
+                </Link>
+              )}
+              <Link
+                href="/profile"
+                className="hs-avatar-chip hs-desktop-only"
+                aria-label="Profile and settings"
+                title={profile?.full_name || user.email || "Profile"}
+              >
+                <span className="hs-avatar-circle" aria-hidden="true">
+                  {initials}
+                </span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/auth/login"
+                className="hs-auth-link hs-desktop-only"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/auth/register"
+                className="hs-btn hs-btn-secondary hs-btn-sm hs-desktop-only"
+              >
+                Sign up
+              </Link>
+              <Link
+                href="/#demo"
+                className="hs-btn hs-btn-primary hs-btn-sm hs-desktop-only"
+              >
+                Try the demo
+              </Link>
+            </>
+          )}
+
           <button
             type="button"
             className="hs-menu-btn"
@@ -46,7 +130,11 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+            {open ? (
+              <X size={19} aria-hidden="true" />
+            ) : (
+              <Menu size={19} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -62,6 +150,45 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+
+          <div className="hs-mobile-divider" />
+
+          {user ? (
+            <>
+              <Link href="/dashboard" onClick={() => setOpen(false)}>
+                Dashboard
+              </Link>
+              <Link href="/notifications" onClick={() => setOpen(false)}>
+                Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}
+              </Link>
+              <Link href="/profile" onClick={() => setOpen(false)}>
+                Profile &amp; Settings
+              </Link>
+              {adminRole && (
+                <Link href="/admin" onClick={() => setOpen(false)}>
+                  Admin Dashboard
+                </Link>
+              )}
+            </>
+          ) : (
+            <div className="hs-mobile-auth">
+              <Link
+                href="/auth/login"
+                className="hs-btn hs-btn-secondary"
+                onClick={() => setOpen(false)}
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/auth/register"
+                className="hs-btn hs-btn-secondary"
+                onClick={() => setOpen(false)}
+              >
+                Create account
+              </Link>
+            </div>
+          )}
+
           <Link
             href="/#demo"
             className="hs-btn hs-btn-primary"
