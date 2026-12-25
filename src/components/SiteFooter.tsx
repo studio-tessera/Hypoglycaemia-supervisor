@@ -8,8 +8,8 @@ export function SiteFooter() {
           <strong style={{ color: "var(--navy)" }}>HypoShield</strong> — Smart
           Hypoglycaemia Prediction and Injury Protection System
           <span style={{ display: "block", marginTop: 2, fontSize: 12.5 }}>
-            Concept project by Tamanna Prakash · MANAK-INSPIRE 2026–27 · Not a
-            tested medical device.
+            Concept project by Tamanna Prakash (Class X, The S.D Public School)
+            · MANAK-INSPIRE 2026–27 · Not a tested medical device.
           </span>
         </div>
         <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>

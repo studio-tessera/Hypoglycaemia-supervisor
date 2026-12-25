@@ -129,7 +129,8 @@ export default function HomePage() {
                 before someone can sit down or ask for help. Falling hard on a
                 floor, staircase, or street can cause <strong>hip fractures</strong>,
                 head injuries, and dangerous delays in getting care—especially
-                for older adults or people who are alone.
+                when someone is <strong>alone, asleep, elderly, a child</strong>,
+                or unable to recognise warning signs in time.
               </p>
             </div>
           </div>
@@ -259,6 +260,25 @@ export default function HomePage() {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div className="hs-grid-2" style={{ marginTop: 22 }}>
+            <div className="hs-card">
+              <h3>Modular everyday mode</h3>
+              <p>
+                Users do not need to wear every piece continuously. During calm
+                daily routines, the body-worn CGM sensor and wristband handle
+                continuous monitoring and early alerts.
+              </p>
+            </div>
+            <div className="hs-card">
+              <h3>Higher-risk protection mode</h3>
+              <p>
+                Add the smart insole and waist airbag belt during exercise, when
+                alone, on uneven surfaces or stairs, or if there is a history of
+                hypoglycaemia-related dizziness.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -443,23 +463,21 @@ export default function HomePage() {
 
             <div className="hs-about-meta">
               <div>
-                <div className="hs-meta-label">Created by</div>
-                <div className="hs-meta-value">Tamanna Prakash</div>
+                <div className="hs-meta-label">Submitted by</div>
+                <div className="hs-meta-value">Tamanna Prakash · Class X</div>
               </div>
               <div>
-                <div className="hs-meta-label">Programme</div>
-                <div className="hs-meta-value">MANAK-INSPIRE 2026–27</div>
+                <div className="hs-meta-label">School</div>
+                <div className="hs-meta-value">The S.D Public School</div>
               </div>
               <div>
-                <div className="hs-meta-label">Project Title</div>
-                <div className="hs-meta-value">
-                  Smart Hypoglycaemia Prediction and Injury Protection System
-                </div>
+                <div className="hs-meta-label">Programme &amp; Session</div>
+                <div className="hs-meta-value">MANAK-INSPIRE Award · 2026–27</div>
               </div>
               <div>
-                <div className="hs-meta-label">Status</div>
+                <div className="hs-meta-label">Category</div>
                 <div className="hs-meta-value" style={{ color: "var(--teal)" }}>
-                  Concept Prototype (Educational)
+                  Assistive Healthcare Technology
                 </div>
               </div>
             </div>

@@ -202,13 +202,22 @@ export function ComponentDiagram({ id }: { id: ComponentId }) {
           stroke="#0f2438"
           strokeWidth="2.6"
         />
-        <circle cx="78" cy="40" r="8" fill="#0b7a75" />
-        <circle cx="70" cy="64" r="6" fill="#0b7a75" opacity="0.85" />
-        <circle cx="80" cy="102" r="9" fill="#0b7a75" />
-        <path d="M114 58 L142 58 M114 70 L146 70 M114 82 L134 82" stroke="#0f2438" strokeWidth="2.4" strokeLinecap="round" />
-        <text x="114" y="48" fontSize="10" fontWeight="700" fill="#0f2438" fontFamily="sans-serif">
-          Pressure + Tilt
-        </text>
+        {/* Forefoot sensors */}
+        <circle cx="70" cy="36" r="5.5" fill="#0b7a75" />
+        <circle cx="86" cy="40" r="5.5" fill="#0b7a75" />
+        {/* Mid-foot sensors */}
+        <circle cx="67" cy="64" r="5" fill="#0b7a75" opacity="0.85" />
+        <circle cx="89" cy="66" r="5" fill="#0b7a75" opacity="0.85" />
+        {/* Heel sensor */}
+        <circle cx="80" cy="102" r="8" fill="#0b7a75" />
+        <g fontFamily="Inter, system-ui, sans-serif" fontSize="9.5" fill="#3b5166" fontWeight="600">
+          <line x1="94" y1="39" x2="112" y2="39" stroke="#3b5166" strokeWidth="1.2" />
+          <text x="116" y="42">Forefoot</text>
+          <line x1="96" y1="66" x2="112" y2="66" stroke="#3b5166" strokeWidth="1.2" />
+          <text x="116" y="69">Mid-foot</text>
+          <line x1="90" y1="102" x2="112" y2="102" stroke="#3b5166" strokeWidth="1.2" />
+          <text x="116" y="105">Heel</text>
+        </g>
       </svg>
     );
   }
@@ -413,35 +422,35 @@ export function DemoAirbagVisual({
         stroke="#0f2438"
         strokeWidth="1.8"
       />
-      <path d="M78 88 L76 126 M102 88 L104 126" stroke="#0f2438" strokeWidth="10" strokeLinecap="round" />
-      <path d="M78 88 L76 126 M102 88 L104 126" stroke="#e8eef3" strokeWidth="6.5" strokeLinecap="round" />
+      <path d="M78 88 L76 118 M102 88 L104 118" stroke="#0f2438" strokeWidth="10" strokeLinecap="round" />
+      <path d="M78 88 L76 118 M102 88 L104 118" stroke="#e8eef3" strokeWidth="6.5" strokeLinecap="round" />
 
       {/* Waist airbag cushions — expand smoothly when fall is imminent */}
       <ellipse
         cx="54"
-        cy="88"
+        cy="86"
         rx="24"
-        ry="24"
+        ry="22"
         fill={cushionFill}
         stroke={cushionStroke}
         strokeWidth={inflated ? "2.6" : "1.5"}
         className="hs-airbag-cushion"
         style={{
-          transform: inflated ? "scale(1.08)" : "scale(0.32)",
+          transform: inflated ? "scale(1.06)" : "scale(0.32)",
           opacity: inflated ? 1 : 0.28,
         }}
       />
       <ellipse
         cx="126"
-        cy="88"
+        cy="86"
         rx="24"
-        ry="24"
+        ry="22"
         fill={cushionFill}
         stroke={cushionStroke}
         strokeWidth={inflated ? "2.6" : "1.5"}
         className="hs-airbag-cushion"
         style={{
-          transform: inflated ? "scale(1.08)" : "scale(0.32)",
+          transform: inflated ? "scale(1.06)" : "scale(0.32)",
           opacity: inflated ? 1 : 0.28,
         }}
       />
@@ -453,7 +462,7 @@ export function DemoAirbagVisual({
 
       <text
         x="90"
-        y="136"
+        y="135"
         textAnchor="middle"
         fontSize="9.5"
         fill={inflated ? "#b91c1c" : "#5d7285"}

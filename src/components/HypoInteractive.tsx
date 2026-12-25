@@ -37,30 +37,30 @@ const FLOW_STEPS = [
   {
     num: "02",
     title: "Analyse",
-    hardware: "Microcontroller",
+    hardware: "Microcontroller (Sensor Fusion)",
     description:
-      "The microcontroller checks glucose trends alongside supporting signals—heart rate, sweat level, and balance stability—to distinguish a mild dip from a sudden fall risk.",
+      "Instead of relying on one sensor alone, the microcontroller performs sensor fusion—combining glucose trends with heart rate, sweat level, and insole balance data to identify hypoglycaemia risk and fall risk.",
   },
   {
     num: "03",
     title: "Alert",
-    hardware: "Wristband haptic motor + OLED screen",
+    hardware: "Wristband vibration motor + display",
     description:
-      "When glucose drops below 70 mg/dL, the wristband gives a clear vibration alert and shows the current reading so the person can check their plan and take fast-acting sugar early.",
+      "When glucose drops below 70 mg/dL, the wristband activates a clear vibration alert so the person can follow their medical plan and take fast-acting glucose early.",
   },
   {
     num: "04",
     title: "Contact caregiver",
     hardware: "GSM & GPS module",
     description:
-      "If readings reach emergency levels (below 54 mg/dL) or balance is suddenly lost, the GSM module sends an SMS with approximate GPS coordinates to a trusted caregiver.",
+      "If readings reach emergency levels (below 54 mg/dL), there is no user response, or balance is suddenly lost, the GSM module sends an SMS with approximate GPS coordinates to a designated caregiver.",
   },
   {
     num: "05",
     title: "Protect",
-    hardware: "Waist airbag belt",
+    hardware: "Waist airbag belt (hip protection)",
     description:
-      "When a fall is detected as imminent, the concept waist airbag belt rapidly inflates side cushions to help absorb impact around the hips and lower the risk of fracture.",
+      "When a fall is detected as imminent, the waist airbag belt inflates side cushions before impact to help protect the hips and reduce injury severity.",
   },
 ];
 
@@ -125,6 +125,27 @@ export function HowItWorksFlow() {
           </button>
         </div>
       </div>
+
+      <div className="hs-grid-2" style={{ marginTop: 18 }}>
+        <div className="hs-card" style={{ padding: "18px 22px" }}>
+          <span className="hs-kicker" style={{ marginBottom: 4, color: "var(--amber)" }}>
+            Pathway A · Hypoglycaemia
+          </span>
+          <p style={{ marginTop: 4, fontSize: 14.5 }}>
+            CGM, heart-rate, and sweat data flag a possible low → wristband
+            vibrates → if severe or no user response, GSM/GPS alerts the caregiver.
+          </p>
+        </div>
+        <div className="hs-card" style={{ padding: "18px 22px" }}>
+          <span className="hs-kicker" style={{ marginBottom: 4 }}>
+            Pathway B · Fall Protection
+          </span>
+          <p style={{ marginTop: 4, fontSize: 14.5 }}>
+            Smart insole pressure and balance signals detect an imminent fall →
+            waist airbag belt activates to cushion the hips while alerting caregivers.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -144,33 +165,33 @@ const COMPONENTS: ComponentInfo[] = [
   {
     id: "wristband",
     name: "Wristband",
-    role: "Display & Vibration Alert",
+    role: "Display, Heart-Rate, Sweat & Vibration Alert",
     detail:
-      "Shows the person's current glucose reading, status level (Normal, Early alert, Emergency), heart rate, and triggers gentle or urgent vibration alerts so the wearer notices drops even in noisy rooms.",
+      "Combines a vibration motor, heart-rate sensor, sweat sensor, wireless communication module, and rechargeable power source with a compact display that shows live CGM readings and risk status.",
     note: "Important accuracy note: the wristband receives glucose readings wirelessly from a CGM sensor worn on the body. It does not measure glucose through the skin.",
   },
   {
     id: "insole",
     name: "Smart insole",
-    role: "Balance & Fall-Risk Sensing",
+    role: "Forefoot, Mid-Foot & Heel Balance Sensing",
     detail:
-      "Pressure and motion (tilt/acceleration) sensors placed inside the shoe monitor gait rhythm, sudden swaying, and loss of balance that can happen when blood sugar drops sharply.",
-    note: "Adding balance sensing helps identify physical instability earlier, complementing glucose readings rather than replacing them.",
+      "Uses forefoot, mid-foot, and heel pressure sensors linked to a small processing/transmission unit inside the shoe to track weight distribution, walking pattern, posture, and sudden loss of balance.",
+    note: "Transmits balance and gait signals wirelessly to the main microcontroller, complementing glucose monitoring rather than replacing it.",
   },
   {
     id: "mcu",
     name: "Microcontroller",
-    role: "On-Body Decision Unit",
+    role: "Sensor Fusion & Decision Unit",
     detail:
-      "A compact low-power controller collects signals from the CGM receiver link, smart insole, heart-rate sensor, and sweat sensor. It applies threshold rules to decide whether to stay Normal, trigger Early alert, or activate Emergency response.",
-    note: "In this concept stage, simple transparent rules are shown. Any future predictive model would require clinician-verified datasets and safety testing.",
+      "Powered by a compact battery supply, the microcontroller collects data from the CGM link, heart-rate sensor, sweat sensor, and smart insole. It performs sensor fusion to assess both hypoglycaemia risk and fall risk.",
+    note: "Exact thresholds and any future machine-learning prediction model would need validation through engineering and medical testing.",
   },
   {
     id: "gsm",
     name: "GSM & GPS",
     role: "Caregiver Alerts & Location",
     detail:
-      "When an emergency condition occurs (severe low glucose or a fall), the GSM module sends an SMS alert to a saved caregiver phone number together with the user's GPS location so help arrives faster.",
+      "When an emergency condition occurs (severe low glucose, no response, or an imminent fall), the GSM module sends an SMS alert to a registered caregiver together with the user's GPS location.",
     note: "Depends on cellular coverage and clear GPS reception; indoors, location accuracy can be reduced.",
   },
   {
@@ -178,8 +199,8 @@ const COMPONENTS: ComponentInfo[] = [
     name: "Airbag belt",
     role: "Hip Impact Protection",
     detail:
-      "A lightweight waist belt holding folded side cushions that rapidly inflate during an imminent fall to cushion the hips—one of the most common sites of serious fall fractures.",
-    note: "The current waist airbag protects the hips only. Head and shoulder airbags are shown in our diagrams as a proposed future extension.",
+      "A compact waist belt containing folded side cushions, fall-detection electronics, an inflation mechanism, and power source. When a fall appears imminent, the cushions rapidly inflate around the hips.",
+    note: "The waist airbag protects the hips only. The report's halo-like head and upper-body/shoulder airbags (leaving face, nose, and mouth unobstructed) are shown here as a proposed future extension.",
   },
 ];
 
